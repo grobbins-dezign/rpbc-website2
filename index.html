@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RPBC — Robbins Personal Branding Company</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --red: #E5231B;
+    --black: #1A1612;
+    --dark: #221E1A;
+    --dark2: #2A2520;
+    --dark3: #322D27;
+    --white: #F0EDE8;
+    --muted: #B0A89E;
+    --border: rgba(240,237,232,0.1);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 3rem;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .nav-logo svg { display: block; }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 400;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-contact-btn {
+    border: 0.5px solid rgba(240,237,232,0.2) !important;
+    color: var(--white) !important;
+    padding: 0.35rem 0.85rem !important;
+    font-size: 0.7rem !important;
+    letter-spacing: 0.06em !important;
+    transition: border-color 0.2s, background 0.2s !important;
+  }
+  .nav-contact-btn:hover { border-color: var(--white) !important; background: rgba(240,237,232,0.06) !important; }
+
+  .nav-cta {
+    background: var(--red);
+    color: #fff !important;
+    padding: 0.5rem 1.25rem;
+    letter-spacing: 0.12em;
+    transition: opacity 0.2s !important;
+  }
+
+  .nav-cta:hover { opacity: 0.85; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 3rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(26,22,18,0.2) 0%, rgba(26,22,18,0.65) 60%, var(--black) 100%),
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(180,120,60,0.13) 0%, transparent 70%);
+    z-index: 0;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 80px 80px;
+    z-index: 0;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--red);
+    font-weight: 400;
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 2rem;
+    height: 1px;
+    background: var(--red);
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 10vw, 9rem);
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    margin-bottom: 2rem;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--red);
+    -webkit-text-stroke: 0px;
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: rgba(240,237,232,0.82);
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--red);
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 1rem 2rem;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  .btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+
+  .btn-outline {
+    display: inline-block;
+    border: 0.5px solid rgba(245,244,240,0.3);
+    color: var(--white);
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 400;
+    padding: 1rem 2rem;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.05); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2rem;
+    right: 3rem;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--muted);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 3rem;
+    background: linear-gradient(to bottom, var(--red), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  /* MARQUEE */
+  .marquee-section {
+    border-top: 0.5px solid var(--border);
+    border-bottom: 0.5px solid var(--border);
+    overflow: hidden;
+    padding: 1rem 0;
+    background: var(--dark2);
+  }
+
+  .marquee-track {
+    display: flex;
+    white-space: nowrap;
+    animation: marquee 20s linear infinite;
+    gap: 0;
+  }
+
+  .marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0 2rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+  }
+
+  .marquee-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--red);
+    flex-shrink: 0;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* SECTION BASE */
+  section { padding: 7rem 3rem; }
+
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--red);
+    font-weight: 400;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 1.5rem;
+    height: 1px;
+    background: var(--red);
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    letter-spacing: 0.03em;
+    line-height: 1;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+
+  /* SERVICES */
+  #services {
+    background: var(--dark);
+  }
+
+  .services-header {
+    max-width: 600px;
+    margin-bottom: 4rem;
+  }
+
+  .services-header p {
+    color: rgba(240,237,232,0.80);
+    font-size: 1rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .service-card {
+    background: var(--dark);
+    padding: 3rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .service-card:hover { background: var(--dark2); }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 0;
+    background: var(--red);
+    transition: height 0.4s ease;
+  }
+
+  .service-card:hover::before { height: 100%; }
+
+  .service-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    color: rgba(240,237,232,0.05);
+    line-height: 1;
+    position: absolute;
+    top: 1.5rem;
+    right: 2rem;
+  }
+
+  .service-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--red);
+  }
+
+  .see-prices-btn {
+    display: inline-block;
+    margin-top: 0.25rem;
+    border: 0.5px solid var(--red);
+    color: var(--red);
+    text-decoration: none;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 0.6rem 1.25rem;
+    transition: background 0.2s, color 0.2s;
+  }
+  .see-prices-btn:hover { background: var(--red); color: #fff; }
+
+  .service-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.05em;
+    color: var(--white);
+    margin-bottom: 0.75rem;
+  }
+
+  .service-card p {
+    font-size: 0.9rem;
+    color: rgba(240,237,232,0.78);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .service-price {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.25rem;
+  }
+
+  .price-from {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .price-amount {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--white);
+    letter-spacing: 0.02em;
+  }
+
+  .price-unit {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  /* PRICING SECTION */
+  #pricing { background: var(--black); }
+
+  /* PRICE LINE CARDS */
+  .price-line-card {
+    border: 0.5px solid var(--border);
+    background: var(--dark);
+    margin-bottom: 0.75rem;
+    transition: border-color 0.25s, background 0.25s;
+  }
+  .price-line-card:hover { border-color: rgba(229,35,27,0.4); background: var(--dark2); }
+  .plc-inner { display:flex; align-items:center; gap:0.9rem; padding:1.1rem 1.25rem; }
+  .plc-name { flex:1; font-size:0.9rem; color:rgba(240,237,232,0.88); }
+  .plc-price { font-family:'Bebas Neue',sans-serif; font-size:1.6rem; color:var(--white); letter-spacing:0.03em; }
+
+  /* PRICING HEADER */
+  .pricing-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .pricing-header p {
+    color: rgba(240,237,232,0.78);
+    max-width: 450px;
+    margin: 0 auto;
+  }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .pricing-card {
+    border: 0.5px solid var(--border);
+    padding: 2.5rem 2rem;
+    position: relative;
+    background: var(--dark);
+    transition: border-color 0.3s;
+  }
+
+  .pricing-card:hover { border-color: rgba(255,255,255,0.18); }
+
+  .pricing-card.featured {
+    border: 1.5px solid var(--red);
+    background: var(--dark2);
+  }
+
+  .featured-badge {
+    position: absolute;
+    top: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--red);
+    color: #fff;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 0.3rem 1rem;
+  }
+
+  .pricing-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+
+  .pricing-card .price-block {
+    margin: 1.5rem 0;
+    padding: 1.5rem 0;
+    border-top: 0.5px solid var(--border);
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .pricing-card .big-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .pricing-card .big-price sup {
+    font-size: 1.2rem;
+    vertical-align: super;
+    color: var(--muted);
+  }
+
+  .pricing-card .price-desc {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 0.25rem;
+    letter-spacing: 0.05em;
+  }
+
+  .pricing-features {
+    list-style: none;
+    margin-bottom: 2rem;
+  }
+
+  .pricing-features li {
+    font-size: 0.85rem;
+    color: rgba(240,237,232,0.82);
+    padding: 0.5rem 0;
+    border-bottom: 0.5px solid rgba(240,237,232,0.06);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .pricing-features li::before {
+    content: '';
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--red);
+    flex-shrink: 0;
+  }
+
+  .btn-card {
+    display: block;
+    text-align: center;
+    padding: 0.9rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .btn-card-outline {
+    border: 0.5px solid rgba(245,244,240,0.25);
+    color: var(--white);
+  }
+
+  .btn-card-outline:hover { border-color: var(--white); }
+
+  .btn-card-fill {
+    background: var(--red);
+    color: #fff;
+  }
+
+  .btn-card-fill:hover { opacity: 0.85; }
+
+  /* ABOUT */
+  #about {
+    background: var(--dark);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+    aspect-ratio: 4/5;
+    background: var(--dark3);
+    overflow: hidden;
+  }
+
+  .about-visual::after {
+    content: 'RPBC';
+    position: absolute;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    color: rgba(229,35,27,0.08);
+    line-height: 1;
+  }
+
+  .about-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 40px,
+        rgba(255,255,255,0.015) 40px,
+        rgba(255,255,255,0.015) 41px
+      );
+  }
+
+  .about-accent {
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    width: 4px;
+    height: 6rem;
+    background: var(--red);
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+  }
+
+  .about-stat {
+    background: rgba(10,10,10,0.9);
+    padding: 1.25rem;
+    text-align: center;
+  }
+
+  .about-stat .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--white);
+    letter-spacing: 0.03em;
+  }
+
+  .about-stat .stat-num span { color: var(--red); }
+
+  .about-stat .stat-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .about-text p {
+    color: rgba(240,237,232,0.80);
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+  }
+
+  .about-text .highlight {
+    font-size: 1.2rem;
+    color: var(--white);
+    font-style: italic;
+    border-left: 2px solid var(--red);
+    padding-left: 1.25rem;
+    margin: 2rem 0;
+    line-height: 1.6;
+  }
+
+  /* PROCESS */
+  #process {
+    background: var(--black);
+    text-align: center;
+  }
+
+  .process-header {
+    max-width: 500px;
+    margin: 0 auto 5rem;
+  }
+
+  .process-header p { color: rgba(240,237,232,0.78); }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    position: relative;
+    gap: 0;
+  }
+
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 2rem;
+    left: 12.5%;
+    right: 12.5%;
+    height: 1px;
+    background: linear-gradient(to right, var(--red), rgba(229,35,27,0.2));
+  }
+
+  .process-step {
+    padding: 0 1.5rem;
+  }
+
+  .step-num {
+    width: 4rem;
+    height: 4rem;
+    border: 1px solid var(--red);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    color: var(--red);
+    margin: 0 auto 1.5rem;
+    background: var(--black);
+    position: relative;
+    z-index: 1;
+  }
+
+  .process-step h4 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+
+  .process-step p {
+    font-size: 0.83rem;
+    color: rgba(240,237,232,0.72);
+    line-height: 1.6;
+  }
+
+  /* CONTACT */
+  #contact {
+    background: var(--dark);
+    text-align: center;
+  }
+
+  .contact-header {
+    max-width: 550px;
+    margin: 0 auto 3rem;
+  }
+
+  .contact-header p { color: rgba(240,237,232,0.78); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 750px;
+    margin: 0 auto 3rem;
+  }
+
+  .contact-item {
+    border: 0.5px solid var(--border);
+    padding: 2rem 1.5rem;
+    transition: border-color 0.3s;
+  }
+
+  .contact-item:hover { border-color: rgba(229,35,27,0.5); }
+
+  .contact-item .ci-icon {
+    font-size: 1.5rem;
+    color: var(--red);
+    margin-bottom: 0.75rem;
+  }
+
+  .contact-item h4 {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.35rem;
+    font-weight: 400;
+  }
+
+  .contact-item p {
+    font-size: 0.9rem;
+    color: var(--white);
+  }
+
+  .contact-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--red);
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 1.1rem 2.5rem;
+    transition: opacity 0.2s;
+  }
+
+  .contact-cta:hover { opacity: 0.85; }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    border-top: 0.5px solid var(--border);
+    padding: 2rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 0.1em;
+    color: var(--white);
+  }
+
+  .footer-logo span { color: var(--red); }
+
+  footer p {
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .footer-links a {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--white); }
+
+  /* ANIMATIONS */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    section { padding: 5rem 1.5rem; }
+    .hero { padding: 0 1.5rem 4rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; max-width: 400px; }
+    #about { grid-template-columns: 1fr; }
+    .about-visual { display: none; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .process-steps::before { display: none; }
+    .contact-grid { grid-template-columns: 1fr; max-width: 300px; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDMuNTUgMTE5LjMiPgogIDxkZWZzPgogICAgPHN0eWxlPgogICAgICAuY2xzLTEgewogICAgICAgIGZpbGw6ICNmYzIyMDE7CiAgICAgIH0KCiAgICAgIC5jbHMtMiB7CiAgICAgICAgbGV0dGVyLXNwYWNpbmc6IC4yZW07CiAgICAgIH0KCiAgICAgIC5jbHMtMyB7CiAgICAgICAgbGV0dGVyLXNwYWNpbmc6IC4xOWVtOwogICAgICB9CgogICAgICAuY2xzLTQsIC5jbHMtNSB7CiAgICAgICAgZmlsbDogI2ZmZjsKICAgICAgfQoKICAgICAgLmNscy02IHsKICAgICAgICBvcGFjaXR5OiAuNTsKICAgICAgfQoKICAgICAgLmNscy03IHsKICAgICAgICBvcGFjaXR5OiAuMzsKICAgICAgfQoKICAgICAgLmNscy01IHsKICAgICAgICBmb250LWZhbWlseTogRGVndWxhclZhci1UZXh0UmVndWxhciwgJ0RlZ3VsYXIgVmFyaWFibGUnOwogICAgICAgIGZvbnQtc2l6ZTogOC44cHg7CiAgICAgICAgZm9udC12YXJpYXRpb24tc2V0dGluZ3M6ICdvcHN6JyA2LCAnd2dodCcgNDAwLCAnaXRhbCcgMDsKICAgICAgfQogICAgPC9zdHlsZT4KICA8L2RlZnM+CiAgPGcgY2xhc3M9ImNscy03Ij4KICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTk1LjUsNTMuODNjMC0yLjg2LTIuNy00LjI4LTguMDktNC4yOGgtMjQuMzJjLTEuMzksMC0yLjA5LS42My0yLjA5LTEuOSwwLTEuMzkuNy0yLjA5LDIuMDktMi4wOWgyMy41NWM5LjE4LDAsMTMuNzcsMi44NiwxMy43Nyw4LjU3djMuNTljMCw1LjI3LTQuMjIsNy45MS0xMi42Nyw3LjkxaC0xMi42N2wyMS41Myw5LjIzYy4zOS4xNy42Ny40Mi44NC43M3MuMjYuNjUuMjYuOTljMCwuNTktLjIsMS4xNC0uNiwxLjY3LS40LjUzLS45MS43OS0xLjUyLjc5LS4yNywwLS41NS0uMDctLjg0LS4yMmwtMjcuNS0xMi42N2MtLjQyLS4xNy0uNzMtLjQ0LS45NS0uODFzLS4zMy0uNzYtLjMzLTEuMTdjMC0uNjEuMjMtMS4xNy43LTEuNjguNDYtLjUxLDEuMTItLjc3LDEuOTgtLjc3aDE5LjU5YzQuODYsMCw3LjI5LTEuMTgsNy4yOS0zLjU1di00LjMyWiIvPgogICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNMTQyLjkxLDUzLjM5YzAtMi41Ni0yLjU4LTMuODQtNy43My0zLjg0aC0yNS4wMWMtMS4zOSwwLTIuMDktLjY2LTIuMDktMS45OHMuNy0yLjAxLDIuMDktMi4wMWgyNC4zOWM4LjgxLDAsMTMuMjIsMi40NywxMy4yMiw3LjR2NS44NmMwLDUuMTgtNC41LDcuNzYtMTMuNTEsNy43NmgtMjAuNDdjLS40NiwwLS43LjI5LS43Ljg4djkuNTJjMCwxLjM5LS44NCwyLjA5LTIuNTMsMi4wOXMtMi40OS0uNy0yLjQ5LTIuMDl2LTEwYzAtMi45MywyLjI4LTQuMzksNi44NS00LjM5aDE5Ljk2YzUuMzUsMCw4LjAyLTEuMzQsOC4wMi00LjAzdi01LjE2WiIvPgogICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNMTkyLjczLDU1LjIyYzAsMy4xLTEuNzMsNS4yNS01LjIsNi40NSwzLjQ3LDEuMTIsNS4yLDMuMzgsNS4yLDYuNzd2MS45YzAsNS42Ni00LjQ3LDguNS0xMy40LDguNWgtMjMuOGMtMS4zOSwwLTIuMDktLjY3LTIuMDktMi4wMXMuNy0xLjk4LDIuMDktMS45OGgyNC42NWM1LjAzLDAsNy41NC0xLjQyLDcuNTQtNC4yNXYtMy4yNmMwLTIuMjktMi40NS0zLjQ0LTcuMzYtMy40NGgtMjQuODNjLTEuNDIsMC0yLjEyLS42Ni0yLjEyLTEuOTgsMC0xLjM5LjcxLTIuMDksMi4xMi0yLjA5aDI0Ljg3YzQuODgsMCw3LjMyLTEuMjEsNy4zMi0zLjYzdi0zLjIyYzAtMi4yOS0yLjQ5LTMuNDQtNy40Ny0zLjQ0aC0yNC44N2MtMS40MiwwLTIuMTItLjY2LTIuMTItMS45OHMuNzEtMi4wMSwyLjEyLTIuMDFoMjMuNTVjOS4yLDAsMTMuODEsMi41NiwxMy44MSw3LjY5djEuOThaIi8+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTQiIGQ9Ik0yMTYuOTIsNDkuNTRjLTUuNTQsMC04LjMxLDEuMjgtOC4zMSwzLjg0djE2Ljk5YzAsMi45OCwzLjA0LDQuNDcsOS4xMiw0LjQ3aDE4LjI3YzEuMjIsMCwxLjgzLjY2LDEuODMsMS45OHMtLjYxLDIuMDEtMS44MywyLjAxaC0xOC45M2MtOC45MSwwLTEzLjM3LTIuNzgtMTMuMzctOC4zNXYtMTcuMWMwLTUuMjIsNC4zNy03Ljg0LDEzLjExLTcuODRoNi45MmMxLjIyLDAsMS44My42NiwxLjgzLDEuOThzLS42MSwyLjAxLTEuODMsMi4wMWgtNi44MVoiLz4KICA8L2c+CiAgPGNpcmNsZSBjbGFzcz0iY2xzLTEiIGN4PSIyMzQuOTkiIGN5PSI0MC45NiIgcj0iMy4zMSIvPgogIDx0ZXh0IGNsYXNzPSJjbHMtNSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDAuNDQgMTAwLjQyKSI+PHRzcGFuIGNsYXNzPSJjbHMtMiIgeD0iMCIgeT0iMCI+Uk9CQklOUyBQRVJTT05BTCBCUkFORElORyBDT008L3RzcGFuPjx0c3BhbiBjbGFzcz0iY2xzLTMiIHg9IjE5Ni4zMiIgeT0iMCI+UDwvdHNwYW4+PHRzcGFuIGNsYXNzPSJjbHMtMiIgeD0iMjAyLjk1IiB5PSIwIj5BTlk8L3RzcGFuPjwvdGV4dD4KICA8ZyBjbGFzcz0iY2xzLTYiPgogICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNOTUuNTQsNDkuOGMwLTIuODYtMi43LTQuMjgtOC4wOS00LjI4aC0yNC4zMmMtMS4zOSwwLTIuMDktLjYzLTIuMDktMS45LDAtMS4zOS43LTIuMDksMi4wOS0yLjA5aDIzLjU1YzkuMTgsMCwxMy43NywyLjg2LDEzLjc3LDguNTd2My41OWMwLDUuMjctNC4yMiw3LjkxLTEyLjY3LDcuOTFoLTEyLjY3bDIxLjUzLDkuMjNjLjM5LjE3LjY3LjQyLjg0Ljczcy4yNi42NS4yNi45OWMwLC41OS0uMiwxLjE0LS42LDEuNjctLjQuNTMtLjkxLjc5LTEuNTIuNzktLjI3LDAtLjU1LS4wNy0uODQtLjIybC0yNy41LTEyLjY3Yy0uNDItLjE3LS43My0uNDQtLjk1LS44MXMtLjMzLS43Ni0uMzMtMS4xN2MwLS42MS4yMy0xLjE3LjctMS42OC40Ni0uNTEsMS4xMi0uNzcsMS45OC0uNzdoMTkuNTljNC44NiwwLDcuMjktMS4xOCw3LjI5LTMuNTV2LTQuMzJaIi8+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTQiIGQ9Ik0xNDIuOTUsNDkuMzZjMC0yLjU2LTIuNTgtMy44NC03LjczLTMuODRoLTI1LjAxYy0xLjM5LDAtMi4wOS0uNjYtMi4wOS0xLjk4cy43LTIuMDEsMi4wOS0yLjAxaDI0LjM5YzguODEsMCwxMy4yMiwyLjQ3LDEzLjIyLDcuNHY1Ljg2YzAsNS4xOC00LjUsNy43Ni0xMy41MSw3Ljc2aC0yMC40N2MtLjQ2LDAtLjcuMjktLjcuODh2OS41MmMwLDEuMzktLjg0LDIuMDktMi41MywyLjA5cy0yLjQ5LS43LTIuNDktMi4wOXYtMTBjMC0yLjkzLDIuMjgtNC4zOSw2Ljg1LTQuMzloMTkuOTZjNS4zNSwwLDguMDItMS4zNCw4LjAyLTQuMDN2LTUuMTZaIi8+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTQiIGQ9Ik0xOTIuNzcsNTEuMTljMCwzLjEtMS43Myw1LjI1LTUuMiw2LjQ1LDMuNDcsMS4xMiw1LjIsMy4zOCw1LjIsNi43N3YxLjljMCw1LjY2LTQuNDcsOC41LTEzLjQsOC41aC0yMy44Yy0xLjM5LDAtMi4wOS0uNjctMi4wOS0yLjAxcy43LTEuOTgsMi4wOS0xLjk4aDI0LjY1YzUuMDMsMCw3LjU0LTEuNDIsNy41NC00LjI1di0zLjI2YzAtMi4yOS0yLjQ1LTMuNDQtNy4zNi0zLjQ0aC0yNC44M2MtMS40MiwwLTIuMTItLjY2LTIuMTItMS45OCwwLTEuMzkuNzEtMi4wOSwyLjEyLTIuMDloMjQuODdjNC44OCwwLDcuMzItMS4yMSw3LjMyLTMuNjN2LTMuMjJjMC0yLjI5LTIuNDktMy40NC03LjQ3LTMuNDRoLTI0Ljg3Yy0xLjQyLDAtMi4xMi0uNjYtMi4xMi0xLjk4cy43MS0yLjAxLDIuMTItMi4wMWgyMy41NWM5LjIsMCwxMy44MSwyLjU2LDEzLjgxLDcuNjl2MS45OFoiLz4KICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTIxNi45Niw0NS41MmMtNS41NCwwLTguMzEsMS4yOC04LjMxLDMuODR2MTYuOTljMCwyLjk4LDMuMDQsNC40Nyw5LjEyLDQuNDdoMTguMjdjMS4yMiwwLDEuODMuNjYsMS44MywxLjk4cy0uNjEsMi4wMS0xLjgzLDIuMDFoLTE4LjkzYy04LjkxLDAtMTMuMzctMi43OC0xMy4zNy04LjM1di0xNy4xYzAtNS4yMiw0LjM3LTcuODQsMTMuMTEtNy44NGg2LjkyYzEuMjIsMCwxLjgzLjY2LDEuODMsMS45OHMtLjYxLDIuMDEtMS44MywyLjAxaC02LjgxWiIvPgogIDwvZz4KICA8Zz4KICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTk1Ljk5LDQ1LjkzYzAtMi44Ni0yLjctNC4yOC04LjA5LTQuMjhoLTI0LjMyYy0xLjM5LDAtMi4wOS0uNjMtMi4wOS0xLjksMC0xLjM5LjctMi4wOSwyLjA5LTIuMDloMjMuNTVjOS4xOCwwLDEzLjc3LDIuODYsMTMuNzcsOC41N3YzLjU5YzAsNS4yNy00LjIyLDcuOTEtMTIuNjcsNy45MWgtMTIuNjdsMjEuNTMsOS4yM2MuMzkuMTcuNjcuNDIuODQuNzNzLjI2LjY1LjI2Ljk5YzAsLjU5LS4yLDEuMTQtLjYsMS42Ny0uNC41My0uOTEuNzktMS41Mi43OS0uMjcsMC0uNTUtLjA3LS44NC0uMjJsLTI3LjUtMTIuNjdjLS40Mi0uMTctLjczLS40NC0uOTUtLjgxcy0uMzMtLjc2LS4zMy0xLjE3YzAtLjYxLjIzLTEuMTcuNy0xLjY4LjQ2LS41MSwxLjEyLS43NywxLjk4LS43N2gxOS41OWM0Ljg2LDAsNy4yOS0xLjE4LDcuMjktMy41NXYtNC4zMloiLz4KICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTE0My40LDQ1LjQ5YzAtMi41Ni0yLjU4LTMuODQtNy43My0zLjg0aC0yNS4wMWMtMS4zOSwwLTIuMDktLjY2LTIuMDktMS45OHMuNy0yLjAxLDIuMDktMi4wMWgyNC4zOWM4LjgxLDAsMTMuMjIsMi40NywxMy4yMiw3LjR2NS44NmMwLDUuMTgtNC41LDcuNzYtMTMuNTEsNy43NmgtMjAuNDdjLS40NiwwLS43LjI5LS43Ljg4djkuNTJjMCwxLjM5LS44NCwyLjA5LTIuNTMsMi4wOXMtMi40OS0uNy0yLjQ5LTIuMDl2LTEwYzAtMi45MywyLjI4LTQuMzksNi44NS00LjM5aDE5Ljk2YzUuMzUsMCw4LjAyLTEuMzQsOC4wMi00LjAzdi01LjE2WiIvPgogICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNMTkzLjIyLDQ3LjMyYzAsMy4xLTEuNzMsNS4yNS01LjIsNi40NSwzLjQ3LDEuMTIsNS4yLDMuMzgsNS4yLDYuNzd2MS45YzAsNS42Ni00LjQ3LDguNS0xMy40LDguNWgtMjMuOGMtMS4zOSwwLTIuMDktLjY3LTIuMDktMi4wMXMuNy0xLjk4LDIuMDktMS45OGgyNC42NWM1LjAzLDAsNy41NC0xLjQyLDcuNTQtNC4yNXYtMy4yNmMwLTIuMjktMi40NS0zLjQ0LTcuMzYtMy40NGgtMjQuODNjLTEuNDIsMC0yLjEyLS42Ni0yLjEyLTEuOTgsMC0xLjM5LjcxLTIuMDksMi4xMi0yLjA5aDI0Ljg3YzQuODgsMCw3LjMyLTEuMjEsNy4zMi0zLjYzdi0zLjIyYzAtMi4yOS0yLjQ5LTMuNDQtNy40Ny0zLjQ0aC0yNC44N2MtMS40MiwwLTIuMTItLjY2LTIuMTItMS45OHMuNzEtMi4wMSwyLjEyLTIuMDFoMjMuNTVjOS4yLDAsMTMuODEsMi41NiwxMy44MSw3LjY5djEuOThaIi8+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTQiIGQ9Ik0yMTcuNDEsNDEuNjRjLTUuNTQsMC04LjMxLDEuMjgtOC4zMSwzLjg0djE2Ljk5YzAsMi45OCwzLjA0LDQuNDcsOS4xMiw0LjQ3aDE4LjI3YzEuMjIsMCwxLjgzLjY2LDEuODMsMS45OHMtLjYxLDIuMDEtMS44MywyLjAxaC0xOC45M2MtOC45MSwwLTEzLjM3LTIuNzgtMTMuMzctOC4zNXYtMTcuMWMwLTUuMjIsNC4zNy03Ljg0LDEzLjExLTcuODRoNi45MmMxLjIyLDAsMS44My42NiwxLjgzLDEuOThzLS42MSwyLjAxLTEuODMsMi4wMWgtNi44MVoiLz4KICA8L2c+Cjwvc3ZnPg==" 
+         alt="RPBC Robbins Personal Branding Company" 
+         style="height: 72px; width: auto; display: block;" />
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="tel:3022498540" class="nav-contact-btn">📞 (302) 249-8540</a></li>
+    <li><a href="#contact" class="nav-contact-btn">✉ robbinsg325@gmail.com</a></li>
+    <li><a href="#contact" class="nav-cta">Get Started</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Robbins Personal Branding Company</p>
+    <h1>ELEVATE YOUR<br><em>ATHLETE'S</em><br>BRAND.</h1>
+    <p class="hero-sub">A freelance creative company for individual athletes or teams to build their player's personal brand. Specialized knowledge in photography, videography, video editing and graphic design.</p>
+    <div class="hero-actions">
+      <a href="#pricing" class="btn-primary">View Packages</a>
+      <a href="#services" class="btn-outline">Our Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <!-- repeated twice for seamless loop -->
+    <span class="marquee-item">Personal Video <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Photography <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Graphic Design <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Video Editing <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Brand Strategy <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Visual Identity <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Content Creation <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Personal Video <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Photography <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Graphic Design <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Video Editing <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Brand Strategy <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Visual Identity <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Content Creation <span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header fade-up">
+    <p class="section-label">What We Do</p>
+    <h2 class="section-title">BUILT FOR ATHLETES. BUILT FOR THE SPOTLIGHT.</h2>
+    <p>Every shot, reel, and graphic is crafted to capture who you are on and off the field — so your brand is as strong as your game.</p>
+  </div>
+  <div class="services-grid">
+
+    <div class="service-card fade-up">
+      <div class="service-number">01</div>
+      <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+        <circle cx="12" cy="13" r="3"/>
+      </svg>
+      <h3>Photography</h3>
+      <p>Gameday coverage and athlete portraits that capture your intensity, hustle, and story. Fully retouched and delivered — ready for recruiting profiles, social media, and beyond.</p>
+      <a href="#pricing" class="see-prices-btn">See Prices →</a>
+    </div>
+
+    <div class="service-card fade-up">
+      <div class="service-number">02</div>
+      <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3V9z"/>
+      </svg>
+      <h3>Video</h3>
+      <p>Sideline and on-field video coverage that puts your performance front and center. From gameday footage to personal brand reels, we film every moment that matters.</p>
+      <a href="#pricing" class="see-prices-btn">See Prices →</a>
+    </div>
+
+    <div class="service-card fade-up">
+      <div class="service-number">03</div>
+      <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
+      </svg>
+      <h3>Graphics</h3>
+      <p>Custom social media graphics, stat cards, and player branding that make your profile stand out to fans, coaches, and scouts. Clean, bold, and built for athletes.</p>
+      <div class="service-price">
+        <span class="price-amount">$75</span>
+        <span class="price-unit">/ post</span>
+      </div>
+    </div>
+
+    <div class="service-card fade-up">
+      <div class="service-number">04</div>
+      <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m16 4 2 2-10 10-2-2 10-10z"/><path d="m17.5 2.5 2 2"/><path d="M2 22l4-1-3-3z"/>
+      </svg>
+      <h3>Editing</h3>
+      <p>Raw game footage transformed into polished highlight reels and hype videos that showcase your best plays. Color graded, scored, and optimized for every platform.</p>
+      <div class="service-price">
+        <span class="price-from">From</span>
+        <span class="price-amount">$200</span>
+        <span class="price-unit">/ video</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="pricing-header fade-up">
+    <p class="section-label">Rates</p>
+    <h2 class="section-title">CLEAR PRICING. REAL RESULTS.</h2>
+    <p>Transparent, straightforward rates for every service we offer. No hidden fees.</p>
+  </div>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; max-width:900px; margin:0 auto;">
+
+    <!-- TEAM -->
+    <div class="fade-up">
+      <div style="font-size:0.65rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--red); margin-bottom:1.25rem; display:flex; align-items:center; gap:0.6rem;">
+        <span style="display:block;width:1.2rem;height:1px;background:var(--red);"></span>Team Services
+      </div>
+      <div class="price-line-card">
+        <div class="plc-inner">
+          <svg style="width:1.1rem;height:1.1rem;flex-shrink:0;color:var(--red)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+          <span class="plc-name">Gameday Photo Coverage</span>
+          <span class="plc-price">$150</span>
+        </div>
+      </div>
+      <div class="price-line-card">
+        <div class="plc-inner">
+          <svg style="width:1.1rem;height:1.1rem;flex-shrink:0;color:var(--red)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3V9z"/></svg>
+          <span class="plc-name">Gameday Video Coverage</span>
+          <span class="plc-price">$200</span>
+        </div>
+      </div>
+      <div class="price-line-card">
+        <div class="plc-inner">
+          <svg style="width:1.1rem;height:1.1rem;flex-shrink:0;color:var(--red)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m16 4 2 2-10 10-2-2 10-10z"/><path d="m17.5 2.5 2 2"/><path d="M2 22l4-1-3-3z"/></svg>
+          <span class="plc-name">Highlight Video Edit</span>
+          <span class="plc-price">$300</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- INDIVIDUAL -->
+    <div class="fade-up">
+      <div style="font-size:0.65rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--red); margin-bottom:1.25rem; display:flex; align-items:center; gap:0.6rem;">
+        <span style="display:block;width:1.2rem;height:1px;background:var(--red);"></span>Individual Services
+      </div>
+      <div class="price-line-card">
+        <div class="plc-inner">
+          <svg style="width:1.1rem;height:1.1rem;flex-shrink:0;color:var(--red)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+          <span class="plc-name">Gameday Photo Coverage</span>
+          <span class="plc-price">$125</span>
+        </div>
+      </div>
+      <div class="price-line-card">
+        <div class="plc-inner">
+          <svg style="width:1.1rem;height:1.1rem;flex-shrink:0;color:var(--red)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3V9z"/></svg>
+          <span class="plc-name">Gameday Video Coverage</span>
+          <span class="plc-price">$150</span>
+        </div>
+      </div>
+      <div class="price-line-card">
+        <div class="plc-inner">
+          <svg style="width:1.1rem;height:1.1rem;flex-shrink:0;color:var(--red)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m16 4 2 2-10 10-2-2 10-10z"/><path d="m17.5 2.5 2 2"/><path d="M2 22l4-1-3-3z"/></svg>
+          <span class="plc-name">Highlight Video Edit</span>
+          <span class="plc-price">$200</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div style="text-align:center; margin-top:3rem;" class="fade-up">
+    <a href="#contact" class="btn-primary">Book a Service</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-visual fade-up">
+    <div class="about-lines"></div>
+    <div class="about-accent"></div>
+    <div class="about-stats">
+      <div class="about-stat">
+        <div class="stat-num">200<span>+</span></div>
+        <div class="stat-label">Clients Served</div>
+      </div>
+      <div class="about-stat">
+        <div class="stat-num">5<span>★</span></div>
+        <div class="stat-label">Average Rating</div>
+      </div>
+    </div>
+  </div>
+  <div class="about-text fade-up">
+    <p class="section-label">About RPBC</p>
+    <h2 class="section-title">YOUR GAME DESERVES AN AUDIENCE.</h2>
+    <p class="highlight">"We don't just create content — we build the brand that gets athletes noticed."</p>
+    <p>Robbins Personal Branding Company is a freelance creative company built specifically for athletes and sports teams. Whether you're an individual player looking to grow your profile or a team wanting to showcase your roster, we deliver the visual content that gets you seen.</p>
+    <p>From gameday sidelines to post-production, every photo, video, and design is crafted to reflect your work ethic, your identity, and your story — on and off the field.</p>
+    <a href="#contact" class="btn-primary">Work With Us</a>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="process-header fade-up">
+    <p class="section-label">How It Works</p>
+    <h2 class="section-title">FROM FIRST CONTACT TO GAME DAY CONTENT</h2>
+    <p>A simple, athlete-friendly process that gets you professional content without the hassle.</p>
+  </div>
+  <div class="process-steps">
+    <div class="process-step fade-up">
+      <div class="step-num">01</div>
+      <h4>Reach Out</h4>
+      <p>Tell us about your sport, your team, and what you're looking to build — individual brand, team coverage, or both.</p>
+    </div>
+    <div class="process-step fade-up">
+      <div class="step-num">02</div>
+      <h4>Game Plan</h4>
+      <p>We map out your content strategy — which services, what style, and when we'll be on the sidelines shooting.</p>
+    </div>
+    <div class="process-step fade-up">
+      <div class="step-num">03</div>
+      <h4>Shoot Day</h4>
+      <p>We show up to your game or event and capture everything — photos, video, action shots, and behind-the-scenes.</p>
+    </div>
+    <div class="process-step fade-up">
+      <div class="step-num">04</div>
+      <h4>Delivery</h4>
+      <p>Fully edited, retouched, and ready-to-post content delivered fast — so you can get it up while the moment is still hot.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-header fade-up">
+    <p class="section-label">Let's Talk</p>
+    <h2 class="section-title">READY TO BUILD YOUR ATHLETE BRAND?</h2>
+    <p>Reach out today — whether you're an individual player or a full team, we're ready to get to work.</p>
+  </div>
+  <div class="contact-grid fade-up">
+    <div class="contact-item">
+      <div class="ci-icon">✉</div>
+      <h4>Email</h4>
+      <p>robbinsg325@gmail.com</p>
+    </div>
+    <div class="contact-item">
+      <div class="ci-icon">📞</div>
+      <h4>Phone</h4>
+      <p>(302) 249-8540</p>
+    </div>
+    <div class="contact-item">
+      <div class="ci-icon">📍</div>
+      <h4>Location</h4>
+      <p>Delaware, USA</p>
+    </div>
+  </div>
+  <a href="mailto:robbinsg325@gmail.com" class="contact-cta fade-up">
+    Book a Free Discovery Call →
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDMuNTUgMTE5LjMiPgogIDxkZWZzPgogICAgPHN0eWxlPgogICAgICAuY2xzLTEgewogICAgICAgIGZpbGw6ICNmYzIyMDE7CiAgICAgIH0KCiAgICAgIC5jbHMtMiB7CiAgICAgICAgbGV0dGVyLXNwYWNpbmc6IC4yZW07CiAgICAgIH0KCiAgICAgIC5jbHMtMyB7CiAgICAgICAgbGV0dGVyLXNwYWNpbmc6IC4xOWVtOwogICAgICB9CgogICAgICAuY2xzLTQsIC5jbHMtNSB7CiAgICAgICAgZmlsbDogI2ZmZjsKICAgICAgfQoKICAgICAgLmNscy02IHsKICAgICAgICBvcGFjaXR5OiAuNTsKICAgICAgfQoKICAgICAgLmNscy03IHsKICAgICAgICBvcGFjaXR5OiAuMzsKICAgICAgfQoKICAgICAgLmNscy01IHsKICAgICAgICBmb250LWZhbWlseTogRGVndWxhclZhci1UZXh0UmVndWxhciwgJ0RlZ3VsYXIgVmFyaWFibGUnOwogICAgICAgIGZvbnQtc2l6ZTogOC44cHg7CiAgICAgICAgZm9udC12YXJpYXRpb24tc2V0dGluZ3M6ICdvcHN6JyA2LCAnd2dodCcgNDAwLCAnaXRhbCcgMDsKICAgICAgfQogICAgPC9zdHlsZT4KICA8L2RlZnM+CiAgPGcgY2xhc3M9ImNscy03Ij4KICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTk1LjUsNTMuODNjMC0yLjg2LTIuNy00LjI4LTguMDktNC4yOGgtMjQuMzJjLTEuMzksMC0yLjA5LS42My0yLjA5LTEuOSwwLTEuMzkuNy0yLjA5LDIuMDktMi4wOWgyMy41NWM5LjE4LDAsMTMuNzcsMi44NiwxMy43Nyw4LjU3djMuNTljMCw1LjI3LTQuMjIsNy45MS0xMi42Nyw3LjkxaC0xMi42N2wyMS41Myw5LjIzYy4zOS4xNy42Ny40Mi44NC43M3MuMjYuNjUuMjYuOTljMCwuNTktLjIsMS4xNC0uNiwxLjY3LS40LjUzLS45MS43OS0xLjUyLjc5LS4yNywwLS41NS0uMDctLjg0LS4yMmwtMjcuNS0xMi42N2MtLjQyLS4xNy0uNzMtLjQ0LS45NS0uODFzLS4zMy0uNzYtLjMzLTEuMTdjMC0uNjEuMjMtMS4xNy43LTEuNjguNDYtLjUxLDEuMTItLjc3LDEuOTgtLjc3aDE5LjU5YzQuODYsMCw3LjI5LTEuMTgsNy4yOS0zLjU1di00LjMyWiIvPgogICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNMTQyLjkxLDUzLjM5YzAtMi41Ni0yLjU4LTMuODQtNy43My0zLjg0aC0yNS4wMWMtMS4zOSwwLTIuMDktLjY2LTIuMDktMS45OHMuNy0yLjAxLDIuMDktMi4wMWgyNC4zOWM4LjgxLDAsMTMuMjIsMi40NywxMy4yMiw3LjR2NS44NmMwLDUuMTgtNC41LDcuNzYtMTMuNTEsNy43NmgtMjAuNDdjLS40NiwwLS43LjI5LS43Ljg4djkuNTJjMCwxLjM5LS44NCwyLjA5LTIuNTMsMi4wOXMtMi40OS0uNy0yLjQ5LTIuMDl2LTEwYzAtMi45MywyLjI4LTQuMzksNi44NS00LjM5aDE5Ljk2YzUuMzUsMCw4LjAyLTEuMzQsOC4wMi00LjAzdi01LjE2WiIvPgogICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNMTkyLjczLDU1LjIyYzAsMy4xLTEuNzMsNS4yNS01LjIsNi40NSwzLjQ3LDEuMTIsNS4yLDMuMzgsNS4yLDYuNzd2MS45YzAsNS42Ni00LjQ3LDguNS0xMy40LDguNWgtMjMuOGMtMS4zOSwwLTIuMDktLjY3LTIuMDktMi4wMXMuNy0xLjk4LDIuMDktMS45OGgyNC42NWM1LjAzLDAsNy41NC0xLjQyLDcuNTQtNC4yNXYtMy4yNmMwLTIuMjktMi40NS0zLjQ0LTcuMzYtMy40NGgtMjQuODNjLTEuNDIsMC0yLjEyLS42Ni0yLjEyLTEuOTgsMC0xLjM5LjcxLTIuMDksMi4xMi0yLjA5aDI0Ljg3YzQuODgsMCw3LjMyLTEuMjEsNy4zMi0zLjYzdi0zLjIyYzAtMi4yOS0yLjQ5LTMuNDQtNy40Ny0zLjQ0aC0yNC44N2MtMS40MiwwLTIuMTItLjY2LTIuMTItMS45OHMuNzEtMi4wMSwyLjEyLTIuMDFoMjMuNTVjOS4yLDAsMTMuODEsMi41NiwxMy44MSw3LjY5djEuOThaIi8+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTQiIGQ9Ik0yMTYuOTIsNDkuNTRjLTUuNTQsMC04LjMxLDEuMjgtOC4zMSwzLjg0djE2Ljk5YzAsMi45OCwzLjA0LDQuNDcsOS4xMiw0LjQ3aDE4LjI3YzEuMjIsMCwxLjgzLjY2LDEuODMsMS45OHMtLjYxLDIuMDEtMS44MywyLjAxaC0xOC45M2MtOC45MSwwLTEzLjM3LTIuNzgtMTMuMzctOC4zNXYtMTcuMWMwLTUuMjIsNC4zNy03Ljg0LDEzLjExLTcuODRoNi45MmMxLjIyLDAsMS44My42NiwxLjgzLDEuOThzLS42MSwyLjAxLTEuODMsMi4wMWgtNi44MVoiLz4KICA8L2c+CiAgPGNpcmNsZSBjbGFzcz0iY2xzLTEiIGN4PSIyMzQuOTkiIGN5PSI0MC45NiIgcj0iMy4zMSIvPgogIDx0ZXh0IGNsYXNzPSJjbHMtNSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDAuNDQgMTAwLjQyKSI+PHRzcGFuIGNsYXNzPSJjbHMtMiIgeD0iMCIgeT0iMCI+Uk9CQklOUyBQRVJTT05BTCBCUkFORElORyBDT008L3RzcGFuPjx0c3BhbiBjbGFzcz0iY2xzLTMiIHg9IjE5Ni4zMiIgeT0iMCI+UDwvdHNwYW4+PHRzcGFuIGNsYXNzPSJjbHMtMiIgeD0iMjAyLjk1IiB5PSIwIj5BTlk8L3RzcGFuPjwvdGV4dD4KICA8ZyBjbGFzcz0iY2xzLTYiPgogICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNOTUuNTQsNDkuOGMwLTIuODYtMi43LTQuMjgtOC4wOS00LjI4aC0yNC4zMmMtMS4zOSwwLTIuMDktLjYzLTIuMDktMS45LDAtMS4zOS43LTIuMDksMi4wOS0yLjA5aDIzLjU1YzkuMTgsMCwxMy43NywyLjg2LDEzLjc3LDguNTd2My41OWMwLDUuMjctNC4yMiw3LjkxLTEyLjY3LDcuOTFoLTEyLjY3bDIxLjUzLDkuMjNjLjM5LjE3LjY3LjQyLjg0Ljczcy4yNi42NS4yNi45OWMwLC41OS0uMiwxLjE0LS42LDEuNjctLjQuNTMtLjkxLjc5LTEuNTIuNzktLjI3LDAtLjU1LS4wNy0uODQtLjIybC0yNy41LTEyLjY3Yy0uNDItLjE3LS43My0uNDQtLjk1LS44MXMtLjMzLS43Ni0uMzMtMS4xN2MwLS42MS4yMy0xLjE3LjctMS42OC40Ni0uNTEsMS4xMi0uNzcsMS45OC0uNzdoMTkuNTljNC44NiwwLDcuMjktMS4xOCw3LjI5LTMuNTV2LTQuMzJaIi8+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTQiIGQ9Ik0xNDIuOTUsNDkuMzZjMC0yLjU2LTIuNTgtMy44NC03LjczLTMuODRoLTI1LjAxYy0xLjM5LDAtMi4wOS0uNjYtMi4wOS0xLjk4cy43LTIuMDEsMi4wOS0yLjAxaDI0LjM5YzguODEsMCwxMy4yMiwyLjQ3LDEzLjIyLDcuNHY1Ljg2YzAsNS4xOC00LjUsNy43Ni0xMy41MSw3Ljc2aC0yMC40N2MtLjQ2LDAtLjcuMjktLjcuODh2OS41MmMwLDEuMzktLjg0LDIuMDktMi41MywyLjA5cy0yLjQ5LS43LTIuNDktMi4wOXYtMTBjMC0yLjkzLDIuMjgtNC4zOSw2Ljg1LTQuMzloMTkuOTZjNS4zNSwwLDguMDItMS4zNCw4LjAyLTQuMDN2LTUuMTZaIi8+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTQiIGQ9Ik0xOTIuNzcsNTEuMTljMCwzLjEtMS43Myw1LjI1LTUuMiw2LjQ1LDMuNDcsMS4xMiw1LjIsMy4zOCw1LjIsNi43N3YxLjljMCw1LjY2LTQuNDcsOC41LTEzLjQsOC41aC0yMy44Yy0xLjM5LDAtMi4wOS0uNjctMi4wOS0yLjAxcy43LTEuOTgsMi4wOS0xLjk4aDI0LjY1YzUuMDMsMCw3LjU0LTEuNDIsNy41NC00LjI1di0zLjI2YzAtMi4yOS0yLjQ1LTMuNDQtNy4zNi0zLjQ0aC0yNC44M2MtMS40MiwwLTIuMTItLjY2LTIuMTItMS45OCwwLTEuMzkuNzEtMi4wOSwyLjEyLTIuMDloMjQuODdjNC44OCwwLDcuMzItMS4yMSw3LjMyLTMuNjN2LTMuMjJjMC0yLjI5LTIuNDktMy40NC03LjQ3LTMuNDRoLTI0Ljg3Yy0xLjQyLDAtMi4xMi0uNjYtMi4xMi0xLjk4cy43MS0yLjAxLDIuMTItMi4wMWgyMy41NWM5LjIsMCwxMy44MSwyLjU2LDEzLjgxLDcuNjl2MS45OFoiLz4KICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTIxNi45Niw0NS41MmMtNS41NCwwLTguMzEsMS4yOC04LjMxLDMuODR2MTYuOTljMCwyLjk4LDMuMDQsNC40Nyw5LjEyLDQuNDdoMTguMjdjMS4yMiwwLDEuODMuNjYsMS44MywxLjk4cy0uNjEsMi4wMS0xLjgzLDIuMDFoLTE4LjkzYy04LjkxLDAtMTMuMzctMi43OC0xMy4zNy04LjM1di0xNy4xYzAtNS4yMiw0LjM3LTcuODQsMTMuMTEtNy44NGg2LjkyYzEuMjIsMCwxLjgzLjY2LDEuODMsMS45OHMtLjYxLDIuMDEtMS44MywyLjAxaC02LjgxWiIvPgogIDwvZz4KICA8Zz4KICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTk1Ljk5LDQ1LjkzYzAtMi44Ni0yLjctNC4yOC04LjA5LTQuMjhoLTI0LjMyYy0xLjM5LDAtMi4wOS0uNjMtMi4wOS0xLjksMC0xLjM5LjctMi4wOSwyLjA5LTIuMDloMjMuNTVjOS4xOCwwLDEzLjc3LDIuODYsMTMuNzcsOC41N3YzLjU5YzAsNS4yNy00LjIyLDcuOTEtMTIuNjcsNy45MWgtMTIuNjdsMjEuNTMsOS4yM2MuMzkuMTcuNjcuNDIuODQuNzNzLjI2LjY1LjI2Ljk5YzAsLjU5LS4yLDEuMTQtLjYsMS42Ny0uNC41My0uOTEuNzktMS41Mi43OS0uMjcsMC0uNTUtLjA3LS44NC0uMjJsLTI3LjUtMTIuNjdjLS40Mi0uMTctLjczLS40NC0uOTUtLjgxcy0uMzMtLjc2LS4zMy0xLjE3YzAtLjYxLjIzLTEuMTcuNy0xLjY4LjQ2LS41MSwxLjEyLS43NywxLjk4LS43N2gxOS41OWM0Ljg2LDAsNy4yOS0xLjE4LDcuMjktMy41NXYtNC4zMloiLz4KICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTE0My40LDQ1LjQ5YzAtMi41Ni0yLjU4LTMuODQtNy43My0zLjg0aC0yNS4wMWMtMS4zOSwwLTIuMDktLjY2LTIuMDktMS45OHMuNy0yLjAxLDIuMDktMi4wMWgyNC4zOWM4LjgxLDAsMTMuMjIsMi40NywxMy4yMiw3LjR2NS44NmMwLDUuMTgtNC41LDcuNzYtMTMuNTEsNy43NmgtMjAuNDdjLS40NiwwLS43LjI5LS43Ljg4djkuNTJjMCwxLjM5LS44NCwyLjA5LTIuNTMsMi4wOXMtMi40OS0uNy0yLjQ5LTIuMDl2LTEwYzAtMi45MywyLjI4LTQuMzksNi44NS00LjM5aDE5Ljk2YzUuMzUsMCw4LjAyLTEuMzQsOC4wMi00LjAzdi01LjE2WiIvPgogICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNMTkzLjIyLDQ3LjMyYzAsMy4xLTEuNzMsNS4yNS01LjIsNi40NSwzLjQ3LDEuMTIsNS4yLDMuMzgsNS4yLDYuNzd2MS45YzAsNS42Ni00LjQ3LDguNS0xMy40LDguNWgtMjMuOGMtMS4zOSwwLTIuMDktLjY3LTIuMDktMi4wMXMuNy0xLjk4LDIuMDktMS45OGgyNC42NWM1LjAzLDAsNy41NC0xLjQyLDcuNTQtNC4yNXYtMy4yNmMwLTIuMjktMi40NS0zLjQ0LTcuMzYtMy40NGgtMjQuODNjLTEuNDIsMC0yLjEyLS42Ni0yLjEyLTEuOTgsMC0xLjM5LjcxLTIuMDksMi4xMi0yLjA5aDI0Ljg3YzQuODgsMCw3LjMyLTEuMjEsNy4zMi0zLjYzdi0zLjIyYzAtMi4yOS0yLjQ5LTMuNDQtNy40Ny0zLjQ0aC0yNC44N2MtMS40MiwwLTIuMTItLjY2LTIuMTItMS45OHMuNzEtMi4wMSwyLjEyLTIuMDFoMjMuNTVjOS4yLDAsMTMuODEsMi41NiwxMy44MSw3LjY5djEuOThaIi8+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTQiIGQ9Ik0yMTcuNDEsNDEuNjRjLTUuNTQsMC04LjMxLDEuMjgtOC4zMSwzLjg0djE2Ljk5YzAsMi45OCwzLjA0LDQuNDcsOS4xMiw0LjQ3aDE4LjI3YzEuMjIsMCwxLjgzLjY2LDEuODMsMS45OHMtLjYxLDIuMDEtMS44MywyLjAxaC0xOC45M2MtOC45MSwwLTEzLjM3LTIuNzgtMTMuMzctOC4zNXYtMTcuMWMwLTUuMjIsNC4zNy03Ljg0LDEzLjExLTcuODRoNi45MmMxLjIyLDAsMS44My42NiwxLjgzLDEuOThzLS42MSwyLjAxLTEuODMsMi4wMWgtNi44MVoiLz4KICA8L2c+Cjwvc3ZnPg==" 
+       alt="RPBC" style="height: 46px; width: auto; display: block;" />
+  <p>© 2026 Robbins Personal Branding Company. All rights reserved.</p>
+  <ul class="footer-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
